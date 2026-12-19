@@ -1,0 +1,53 @@
+/* ===== KARTU GAME & SLIDER ===== */
+.card{
+  position:relative;display:block;aspect-ratio:16/10;border-radius:12px;overflow:hidden;
+  background:var(--sf);border:1.5px solid var(--sf2);z-index:1;
+  -webkit-user-drag:none;user-select:none;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+}
+.card img{width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;pointer-events:none}
+
+/* Hover/fokus: kartu membesar + nama & genre muncul */
+.card:hover,.card:focus-visible{
+  transform:scale(1.1);z-index:5;border-color:var(--cy);outline:none;
+  box-shadow:0 0 0 1px var(--cy),0 16px 38px rgba(0,0,0,.6),0 0 30px rgba(51,231,252,.28);
+}
+.info{
+  position:absolute;left:0;right:0;bottom:0;padding:38px 14px 12px;
+  background:linear-gradient(transparent,rgba(10,4,28,.94) 72%);
+  opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;
+}
+.card:hover .info,.card:focus-visible .info{opacity:1;transform:none}
+.info b{display:block;font:400 1.25rem/1.1 var(--f-head);letter-spacing:.06em;text-transform:uppercase}
+.info span{display:block;margin-top:3px;font-size:.85rem;font-weight:600;color:var(--cy);letter-spacing:.04em}
+
+.tag{position:absolute;top:10px;left:10px;padding:2px 9px;border-radius:4px;background:var(--pk);color:var(--bg);font:400 .85rem/1.4 var(--f-head);letter-spacing:.1em;box-shadow:0 0 12px rgba(233,84,151,.6)}
+.tag.u{background:var(--or);box-shadow:0 0 12px rgba(249,165,113,.5)}
+
+/* Layar sentuh tidak punya hover: info selalu tampil */
+@media (hover:none){.info{opacity:1;transform:none}.card:hover{transform:none}}
+
+/* --- Slider Top Games ---
+   Batas kiri slider = sisi kiri kartu pertama. Kartu terpotong di garis itu,
+   jadi tidak pernah masuk ke area sidebar. Sisi kanan dibiarkan meluap sampai
+   tepi layar agar kartu berikutnya terlihat "mengintip". */
+.track{
+  display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  padding:20px var(--pad) 20px 0;margin:-20px calc(var(--pad) * -1) -20px 0;
+  scrollbar-width:none;cursor:grab;user-select:none;
+}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.track .card{flex:0 0 calc((100% - 24px) / 2);aspect-ratio:2/1;scroll-snap-align:start;transform-origin:left center}
+.track .card:hover,.track .card:focus-visible{transform:scale(1.06)}
+.track .info b{font-size:1.6rem}
+.track .info{padding:48px 20px 16px}
+
+.arrows{display:flex;gap:8px}
+.arrow{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1.5px solid var(--sf2);background:var(--sf);color:var(--ink);cursor:pointer;transition:border-color .15s,color .15s}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.arrow:hover:not(:disabled){border-color:var(--cy);color:var(--cy)}
+.arrow:disabled{opacity:.35;cursor:default}
+
+@media (max-width:700px){.track{gap:14px}.track .card{flex-basis:82%}}

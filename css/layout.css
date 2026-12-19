@@ -1,0 +1,83 @@
+/* ===== LAYOUT: top bar, sidebar, area isi ===== */
+
+/* --- Top bar --- */
+.topbar{
+  position:fixed;inset:0 0 auto 0;z-index:40;
+  height:calc(var(--tb) + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 10px 0;
+  display:flex;align-items:center;gap:6px;
+  background:var(--bar);border-bottom:1px solid var(--sf2);
+}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--grad);opacity:.85}
+
+.toggle{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer}
+.toggle svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.toggle:hover{color:var(--cy)}
+/* saat navigasi tertutup, ikon berbalik arah ke kanan */
+.nav-closed .toggle svg{transform:rotate(180deg)}
+
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 8px}
+.brand img{width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(195,70,230,.65))}
+.brand-name{font:700 1.2rem var(--f-brand);letter-spacing:.02em}
+.brand-name b{color:var(--pk);font-weight:700}
+
+/* --- Sidebar: rail ikon + panel label --- */
+.side{
+  position:fixed;z-index:30;left:0;bottom:0;
+  top:calc(var(--tb) + env(safe-area-inset-top,0px));
+  width:var(--rail);background:var(--sf);border-right:1px solid var(--sf2);
+}
+.side ul{list-style:none;padding:14px 0;margin:0}
+
+.nb{position:relative;display:flex;align-items:center;width:100%;height:50px;padding:0;border:0;background:none;color:var(--mut);cursor:pointer}
+.nb .ic{width:var(--rail);flex:none;display:grid;place-items:center;transition:filter .2s}
+.nb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nb:hover,.nb[aria-current=page]{color:var(--cy)}
+.nb:hover .ic,.nb[aria-current=page] .ic{filter:drop-shadow(0 0 6px rgba(51,231,252,.7))}
+.nb[aria-current=page]::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 3px 3px 0;background:var(--pk);box-shadow:0 0 10px var(--pk)}
+
+/* Panel label: muncul saat sidebar di-hover (atau fokus keyboard) */
+.panel{
+  position:absolute;top:0;bottom:0;left:var(--rail);width:214px;
+  background:var(--sf);border-left:2px solid transparent;
+  border-image:linear-gradient(180deg,var(--pk),var(--vi),var(--cy)) 1;
+  box-shadow:18px 0 36px rgba(0,0,0,.45);
+  opacity:0;visibility:hidden;transform:translateX(-10px);
+  transition:opacity .2s,transform .2s,visibility .2s;
+}
+.nb .lb{
+  position:absolute;left:var(--rail);width:214px;padding-left:20px;text-align:left;
+  font:400 1.1rem var(--f-head);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
+  opacity:0;visibility:hidden;transform:translateX(-10px);
+  transition:opacity .2s,transform .2s,visibility .2s;
+}
+.side:hover .panel,.side:hover .lb{opacity:1;visibility:visible;transform:none}
+.side:has(:focus-visible) .panel,.side:has(:focus-visible) .lb{opacity:1;visibility:visible;transform:none}
+
+/* --- Navigasi tertutup --- */
+.ready .side{transition:transform .3s ease}
+.ready main{transition:margin-left .3s ease}
+.nav-closed .side{transform:translateX(-100%)}
+
+/* --- Area isi --- */
+main{
+  margin-left:var(--rail);
+  padding:calc(var(--tb) + env(safe-area-inset-top,0px) + 30px) var(--pad) calc(70px + env(safe-area-inset-bottom,0px));
+}
+.nav-closed main{margin-left:0}
+
+.view-in{animation:vin .35s ease both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+
+/* Judul seksi (gaya wireframe: huruf kapital tebal) */
+.st{display:flex;align-items:center;gap:12px;margin-bottom:16px;font:400 1.75rem/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase}
+.st::before{content:"";width:10px;height:10px;background:var(--cy);box-shadow:0 0 12px var(--cy);flex:none}
+.view-in>.st:not(:first-child){margin-top:40px}
+.lede{color:var(--mut);margin:-4px 0 22px;max-width:56ch}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-head .st{margin:0}
+
+/* Grid kartu: 4 kolom sesuai wireframe */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px var(--gap)}
+
+@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}.st{font-size:1.5rem}}

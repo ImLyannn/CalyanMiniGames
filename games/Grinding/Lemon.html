@@ -160,7 +160,7 @@ h1{font-size:32px}
     <aside class="card" id="side">
     <h2>Resep per gelas</h2>
     <p class="hint">Geser takarannya. Penanda hijau menunjukkan rasa yang pas.</p>
-    <div id="chefBanner"></div>
+    <div id="DrinkMaker"></div>
     <div id="sliders"></div>
     <div class="gl"><span>Manis</span><div class="g" id="gS"><b></b><i></i></div><span id="tS"></span></div>
     <div class="gl"><span>Asem</span><div class="g" id="gA"><b></b><i></i></div><span id="tA"></span></div>
@@ -288,7 +288,7 @@ const UPG = [
 const EMP = [
   { k: 'security', n: 'Security', e: '👮', hire: 45000, wage: 5000, d: 'Menjaga pencurian maling dan serangan tikus secara otomatis.' },
   { k: 'restocker', n: 'Restocker', e: '📦', hire: 60000, wage: 7000, d: 'Menghitung & belanja stok otomatis di pasar, serta mengantar stok baru jika habis saat berjualan.' },
-  { k: 'chef', n: 'Chef', e: '👨‍🍳', hire: 80000, wage: 9000, d: 'Meracik minuman sesuai cuaca & selera tiap pembeli, serta mengatur harga agar sesuai kantong pembeli.' },
+  { k: 'drinkmaker', n: 'Drink Maker', e: '🥤', hire: 80000, wage: 9000, d: 'Meracik minuman sesuai cuaca & selera tiap pembeli, serta mengatur harga agar sesuai kantong pembeli.' },
   { k: 'ambassador', n: 'Brand Ambassador', e: '🌟', hire: 100000, wage: 12000, d: 'Mengiklankan produk (+35% pembeli), meningkatkan peluang Orang Kaya & Sultan memborong banyak gelas.' }
 ];
 
@@ -705,8 +705,8 @@ function judge(r, c, price) {
 }
 
 /* ==================== EMPLOYEE HELPERS ==================== */
-function chefOptimizeBase(s) {
-  if (!s.emp.chef) return;
+function drinkMakerOptimizeBase(s) {
+  if (!s.emp.drinkmaker) return;
   if (s.up.termoshangat) {
     s.warm = S.w.want <= 2;
   }
@@ -729,7 +729,7 @@ function chefOptimizeBase(s) {
   s.price = basePrice;
 }
 
-function chefServePlan(s, c, qty = 1) {
+function drinkMakerServePlan(s, c, qty = 1) {
   // Adjust price to fit customer's wallet & premium potential
   let usedPrice = s.price;
   if (usedPrice > c.max) usedPrice = c.max;
@@ -782,7 +782,7 @@ function targetCupsFor(s) {
 
 function autoRestock(s, mode = 'full') {
   if (!s.emp.restocker) return { bought: false, cost: 0, cupsAdded: 0 };
-  if (s.emp.chef) chefOptimizeBase(s);
+  if (s.emp.drinkmaker) drinkMakerOptimizeBase(s);
   const beforeCups = cups(s);
   let target = mode === 'full'
     ? targetCupsFor(s)
@@ -915,7 +915,7 @@ function renderStaff() {
 }
 
 document.addEventListener('click', e => {
-  const b = e.target.closest('#tabs button,#subtabs button,#shop button,#staff button,#recap button[data-wage],#restockNow,#chefReopt');
+  const b = e.target.closest('#tabs button,#subtabs button,#shop button,#staff button,#recap button[data-wage],#restockNow,#drinkMakerReopt');
   if (!b) return;
   SND.unlock();
   if (b.dataset.wage) {
@@ -926,7 +926,7 @@ document.addEventListener('click', e => {
   if (b.dataset.tg) {
     const s = curStore();
     s.warm = !s.warm;
-    if (s.emp.chef) chefOptimizeBase(s);
+    if (s.emp.drinkmaker) drinkMakerOptimizeBase(s);
     SND.play('click');
     syncSliders();
     return upd();
@@ -959,7 +959,7 @@ document.addEventListener('click', e => {
       if (S.cash < u.p) return toast('Uang belum cukup.');
       S.cash -= u.p;
       s.up[u.k] = 1;
-      if (u.k === 'termoshangat' && s.emp.chef) { chefOptimizeBase(s); syncSliders(); }
+      if (u.k === 'termoshangat' && s.emp.drinkmaker) { drinkMakerOptimizeBase(s); syncSliders(); }
       SND.play('hire');
       toast(u.n + ' terpasang di ' + s.n + '!');
       upd();
@@ -974,7 +974,7 @@ document.addEventListener('click', e => {
       s.emp[em.k] = true;
       s.empWage = s.empWage || {};
       s.empWage[em.k] = em.wage;
-      if (em.k === 'chef') { chefOptimizeBase(s); syncSliders(); }
+      if (em.k === 'drinkmaker') { drinkMakerOptimizeBase(s); syncSliders(); }
       SND.play('hire');
       toast(em.e + ' ' + em.n + ' bergabung di ' + s.n + '!');
       upd();
@@ -999,12 +999,12 @@ document.addEventListener('click', e => {
     syncSliders();
     return upd();
   }
-  if (b.id === 'chefReopt') {
+  if (b.id === 'drinkMakerReopt') {
     const s = curStore();
-    chefOptimizeBase(s);
+    drinkMakerOptimizeBase(s);
     syncSliders();
     SND.play('click');
-    toast('👨‍🍳 Chef meracik ulang resep & harga untuk ' + s.n + '.');
+    toast('🥤 Drink Maker meracik ulang resep & harga untuk ' + s.n + '.');
     return upd();
   }
 });
@@ -1028,7 +1028,7 @@ function newDay(inc) {
     if (S.ev.rep) S.rep = clamp(S.rep + S.ev.rep, 0, 100);
   }
   S.spent = 0;
-  S.stores.forEach(s => { if (s.emp.chef) chefOptimizeBase(s); });
+  S.stores.forEach(s => { if (s.emp.drinkmaker) drinkMakerOptimizeBase(s); });
   useStore(0);
   setPhase('buy');
 }
@@ -1083,11 +1083,11 @@ function upd() {
   });
   $('#verdict').textContent = 'Rata-rata: ' + LABEL[judge(s.r, { qs: 1, qa: 1, want: wantNow(s) }, s.price).key];
 
-  const chefWarmNote = s.emp.chef && s.up.termoshangat
+  const drinkMakerWarmNote = s.emp.drinkmaker && s.up.termoshangat
     ? ' · Termos ' + (s.warm ? 'ON (hangat)' : 'OFF')
     : '';
-  $('#chefBanner').innerHTML = s.emp.chef
-    ? '<div class="tip ok" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>👨‍🍳 Chef aktif: racikan & harga otomatis menyesuaikan cuaca & selera pembeli' + chefWarmNote + '.</span><button class="btn sm" id="chefReopt" type="button">Racik ulang</button></div>'
+  $('#DrinkMaker').innerHTML = s.emp.drinkmaker
+    ? '<div class="tip ok" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>🥤 Drink Maker aktif: racikan & harga otomatis menyesuaikan cuaca & selera pembeli' + drinkMakerWarmNote + '.</span><button class="btn sm" id="drinkMakerReopt" type="button">Racik ulang</button></div>'
     : '';
 
   if (phase === 'buy') renderBuy();
@@ -1241,7 +1241,7 @@ function startSell() {
   const badges = [];
   if (ms.emp.security) badges.push('👮 Security');
   if (ms.emp.restocker) badges.push('📦 Restocker');
-  if (ms.emp.chef) badges.push('👨‍🍳 Chef');
+  if (ms.emp.drinkmaker) badges.push('🥤 Drink Maker');
   if (ms.emp.ambassador) badges.push('🌟 Brand Ambassador');
   if (ms.warm && S.w.want <= 2) badges.push('♨️ Air Hangat');
   $('#sellStaffBadges').innerHTML = badges.map(x => '<span class="miniPill">' + x + '</span>').join('');
@@ -1397,9 +1397,9 @@ function leave(c, msg, rate) {
 function serve(c) {
   if (c.done) return;
   const ms = mainStore();
-  const hasChef = !!ms.emp.chef;
+  const hasDrinkMaker = !!ms.emp.drinkmaker;
 
-  if (!hasChef && ms.price > c.max) {
+  if (!hasDrinkMaker && ms.price > c.max) {
     X.pricey++;
     SND.play('angry');
     return leave(c, 'Kemahalan, maaf ya.');
@@ -1423,7 +1423,7 @@ function serve(c) {
     sellQty = availCups;
   }
 
-  const plan = hasChef ? chefServePlan(ms, c, sellQty) : { r: ms.r, price: ms.price };
+  const plan = hasDrinkMaker ? drinkMakerServePlan(ms, c, sellQty) : { r: ms.r, price: ms.price };
   const usedR = plan.r, usedPrice = plan.price;
 
   ITEMS.forEach(it => {
@@ -1459,10 +1459,10 @@ function serve(c) {
   if (pay > 0) SND.play(sellQty > 1 ? 'bulk' : 'cash');
   else SND.play('angry');
 
-  const noteChef = hasChef ? ' [Chef ' + rp(usedPrice) + ']' : '';
+  const noteDrinkMaker = hasDrinkMaker ? ' [Drink Maker ' + rp(usedPrice) + ']' : '';
   const noteQty = sellQty > 1 ? ' (×' + sellQty + ')' : '';
   const noteWarm = warmBonus ? ' +Tip hangat!' : '';
-  leave(c, LABEL[j.key] + noteQty + (pay ? ' +' + rp(pay) : ' Nggak bayar.') + noteWarm + noteChef, 1450);
+  leave(c, LABEL[j.key] + noteQty + (pay ? ' +' + rp(pay) : ' Nggak bayar.') + noteWarm + noteDrinkMaker, 1450);
 
   if (cups(ms) < 1 && ms.emp.restocker) startMidRestock();
   upd();
@@ -1523,7 +1523,7 @@ function tick() {
 
 /* ==================== BRANCH AUTO SIMULATION ==================== */
 function branchDay(s) {
-  if (s.emp.chef) chefOptimizeBase(s);
+  if (s.emp.drinkmaker) drinkMakerOptimizeBase(s);
   const rng = storeRange(s), v = venueInfo(s);
   const n = Math.round(rnd(rng.lo, rng.hi) * .7);
   const o = { n: s.n, served: 0, rev: 0, lost: 0, wage: WAGE, restocks: 0 };
@@ -1536,7 +1536,7 @@ function branchDay(s) {
       max: Math.max(2000, Math.round((3500 + rnd(0, 5500) + S.w.bonus + v.maxBonus + (S.rep - 50) * 15 + (q.max || 0) + (S.ev && S.ev.maxd || 0)) / 500) * 500)
     };
 
-    if (!s.emp.chef && s.price > c.max) continue;
+    if (!s.emp.drinkmaker && s.price > c.max) continue;
 
     if (cups(s) < qty) {
       if (s.emp.restocker && canAffordOneCup(s)) {
@@ -1548,7 +1548,7 @@ function branchDay(s) {
     if (avail < 1) { o.lost++; continue; }
     const sellQty = Math.min(qty, avail);
 
-    const plan = s.emp.chef ? chefServePlan(s, c, sellQty) : { r: s.r, price: s.price };
+    const plan = s.emp.drinkmaker ? drinkMakerServePlan(s, c, sellQty) : { r: s.r, price: s.price };
     ITEMS.forEach(it => s.stock[it.k] -= (it.k === 'gelas' ? 1 : plan.r[it.k]) * sellQty);
     if (s.warm) s.stock.es = Math.max(0, s.stock.es - Math.ceil(plan.r.es * .5) * sellQty);
 
@@ -1826,7 +1826,7 @@ function loadGame() {
       $('#sell .awn span').textContent = mv.e + ' ' + mv.n + ' · Pusat';
       if (ms.emp.security) badges.push('👮 Security');
       if (ms.emp.restocker) badges.push('📦 Restocker');
-      if (ms.emp.chef) badges.push('👨‍🍳 Chef');
+      if (ms.emp.drinkmaker) badges.push('🥤 Drink Maker');
       if (ms.emp.ambassador) badges.push('🌟 Brand Ambassador');
       if (ms.warm && S.w.want <= 2) badges.push('♨️ Air Hangat');
       $('#sellStaffBadges').innerHTML = badges.map(x => '<span class="miniPill">' + x + '</span>').join('');

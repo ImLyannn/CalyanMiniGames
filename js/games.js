@@ -4,7 +4,9 @@
    Isi tiap game:
    id         : nama unik tanpa spasi (dipakai untuk menyimpan Recently Played)
    name       : nama game
-   genre      : jenis game, contoh 'Puzzle', 'Arcade', 'Platformer'
+   genre      : jenis game. Satu genre: 'Puzzle'. Lebih dari satu: ['Puzzle', 'Memori']
+                (menulis 'Puzzle, Memori' juga dikenali). Tidak ada batas jumlah.
+                Game muncul di menu Genre pada setiap genre-nya.
    categories : kategori tampil. Pilihan: 'top' | 'new' | 'update'
                 - 'top'    -> masuk slider Top Games (isi 5 saja)
                 - 'new'    -> muncul di menu New Game, kartu berlabel NEW
@@ -19,8 +21,8 @@ window.MG = window.MG || {};
 
 MG.GAMES = [
   /* --- TOP GAMES (5 game, bisa digeser ke kanan) --- */
-  { id:'Lemon',  name:'Lemon Tycoon',      genre:'Tycoon',   categories:['new'],           image:'assets/lemon.png', href:'games/Grinding/Lemon.html' },
-  { id:'pixel-orbit',  name:'Pixel Orbit',      genre:'Arcade',     categories:['top','update'],  image:'', href:'' },
+  { id:'Lemon',  name:'Lemon Tycoon',      genre:['Tycoon', 'Strategy'],   categories:['top','new'],           image:'assets/lemon.png', href:'games/Lemon.html' },
+  { id:'SolarSystem',  name:'Cosmic Sandbox',      genre:['Simulation', 'Sandbox'],     categories:['top'],  image:'assets/solar.png', href:'games/cosmic-sandbox/index.html' },
   { id:'neon-match',   name:'Neon Match',       genre:'Puzzle',     categories:['top'],           image:'', href:'' },
   { id:'tangkap-cepat',name:'Tangkap Cepat',    genre:'Refleks',    categories:['top','new'],     image:'', href:'' },
   { id:'urutan-neon',  name:'Urutan Neon',      genre:'Memori',     categories:['top'],           image:'', href:'' },

@@ -19,7 +19,7 @@
 }
 .card:hover .info,.card:focus-visible .info{opacity:1;transform:none}
 .info b{display:block;font:400 1.25rem/1.1 var(--f-head);letter-spacing:.06em;text-transform:uppercase}
-.info span{display:block;margin-top:3px;font-size:.85rem;font-weight:600;color:var(--cy);letter-spacing:.04em}
+.info span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin-top:3px;font-size:.85rem;font-weight:600;color:var(--cy);letter-spacing:.04em}
 
 .tag{position:absolute;top:10px;left:10px;padding:2px 9px;border-radius:4px;background:var(--pk);color:var(--bg);font:400 .85rem/1.4 var(--f-head);letter-spacing:.1em;box-shadow:0 0 12px rgba(233,84,151,.6)}
 .tag.u{background:var(--or);box-shadow:0 0 12px rgba(249,165,113,.5)}

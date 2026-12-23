@@ -42,6 +42,23 @@ window.MG = window.MG || {};
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
   };
 
+  /* Genre boleh ditulis satu teks ('Puzzle'), teks dipisah koma ('Puzzle, Memori'),
+     atau daftar (['Puzzle','Memori']). Hasilnya selalu daftar bersih:
+     spasi dirapikan, kosong dibuang, duplikat (huruf besar/kecil sama) dibuang. */
+  MG.genres = function (g) {
+    const raw = Array.isArray(g.genre) ? g.genre : [g.genre];
+    const seen = new Set();
+    const out = [];
+    raw.forEach(function (item) {
+      String(item == null ? '' : item).split(',').forEach(function (part) {
+        const name = part.trim();
+        const key = name.toLowerCase();
+        if (name && !seen.has(key)) { seen.add(key); out.push(name); }
+      });
+    });
+    return out;
+  };
+
   function tagFor(g) {
     if (g.categories.includes('new')) return ['NEW', ''];
     if (g.categories.includes('update')) return ['UPDATE', 'u'];
@@ -54,7 +71,7 @@ window.MG = window.MG || {};
     a.href = g.href || '#';
     a.draggable = false;
     a.dataset.id = g.id;
-    a.setAttribute('aria-label', g.name + ', ' + g.genre);
+    a.setAttribute('aria-label', g.name + ', ' + MG.genres(g).join(', '));
 
     const img = new Image();
     img.alt = '';
@@ -75,7 +92,7 @@ window.MG = window.MG || {};
     const info = document.createElement('div');
     info.className = 'info';
     const n = document.createElement('b'); n.textContent = g.name;
-    const gn = document.createElement('span'); gn.textContent = g.genre;
+    const gn = document.createElement('span'); gn.textContent = MG.genres(g).join(' \u00B7 ');
     info.append(n, gn);
     a.append(info);
 

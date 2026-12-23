@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cosmic Sandbox</title>
+  <link rel="icon" href="gambar/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+  <canvas class="orrery" id="orrery" aria-hidden="true"></canvas>
+  <div class="scrim" aria-hidden="true"></div>
+  <div class="particle-layer" id="particleLayer" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar__brand">
+        <img class="topbar__mark" src="gambar/icon.png" alt="Cosmic Sandbox logo" aria-hidden="true">
+        <p class="topbar__name">Calyan Studio</p>
+      </div>
+      <div class="topbar__chips">
+        <div class="chip chip--mode"><span class="chip__label">MODE</span><span class="chip__value">Educational</span></div>
+        <div class="chip"><span class="chip__label">STATUS</span><span class="chip__value"><i class="chip__dot" aria-hidden="true"></i>Real System</span></div>
+      </div>
+    </header>
+
+    <main class="stage">
+      <!-- MAIN MENU -->
+      <section class="panel is-active" id="mainMenu" aria-labelledby="gameTitle">
+        <p class="kicker">SCIENTIFIC OBSERVATORY</p>
+        <h1 class="title" id="gameTitle">Cosmic Sandbox</h1>
+        <p class="subtitle">by Calyan Studio.</p>
+        <div class="divider" aria-hidden="true"><span></span></div>
+
+        <div class="card">
+          <nav class="menu" aria-label="Main menu">
+            <button type="button" class="menu-button menu-button--primary" id="btnPlay" aria-expanded="false" aria-controls="modeMenu">
+              <span>Start Game</span>
+              <svg class="menu-button__arrow" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+            <button type="button" class="menu-button" id="btnSettings"><span>About Us</span></button>
+            <button type="button" class="menu-button" id="btnExit" onclick="location.href='../../index.html'"><span>Exit</span></button>
+          </nav>
+          <p class="message" id="mainMessage" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- GAME MODE SUBMENU -->
+      <section class="panel" id="modeMenu" aria-label="Select game mode" inert aria-hidden="true">
+        <div class="card card--mode">
+          <p class="card__desc">Choose the experiment you want to explore.</p>
+
+          <div class="mode-list">
+            <!-- Set href to your own game page address -->
+            <a href="SolarSystem.html" class="mode-button mode-button--primary" id="linkSolar" data-mode="solarsystem">
+              <span>SolarSystem</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </a>
+            <button type="button" class="mode-button mode-button--disabled" id="btnSoon" aria-disabled="true">
+              <span>ComingSoon...</span>
+            </button>
+          </div>
+
+          <p class="message" id="modeMessage" role="status" aria-live="polite"></p>
+          <button type="button" class="back-button" id="btnBack">← Back</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottombar">
+      <p class="build">V 0.9.24</p>
+    </footer>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading" id="loading" aria-hidden="true">
+    <div class="loading__box">
+      <p class="loading__text" role="status" aria-live="polite"><span>Cosmic Sandbox</span><span class="loading__dots" id="loadingDots">.</span></p>
+      <div class="loading__bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

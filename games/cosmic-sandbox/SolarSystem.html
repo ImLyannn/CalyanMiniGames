@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Cosmic Sandbox: an interactive solar system simulator built with Three.js." />
+    <title>Cosmic Sandbox</title>
+    <link rel="icon" href="gambar/logo.png" type="image/png">
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#viewport">Skip to the 3D view</a>
+
+    <div id="app" class="app">
+      <!-- ============================================================ TOP BAR -->
+      <header class="topbar" role="banner">
+        <button type="button" class="btn btn-icon" id="btn-menu" aria-controls="sidebar" aria-expanded="true" aria-label="Hide controls">
+          <span class="icon-menu" aria-hidden="true"></span>
+        </button>
+        <div class="brand">
+          <h1>Cosmic Sandbox</h1>
+          <span class="brand-tag">Scientific observatory</span>
+        </div>
+        <dl class="topstats" aria-label="Simulation status">
+          <div><dt>Mode</dt><dd id="stat-mode">Educational</dd></div>
+          <div><dt>Status</dt><dd id="stat-status">Running</dd></div>
+          <div><dt>Sim time</dt><dd id="stat-time">Year 1, Day 1, 00:00</dd></div>
+          <div><dt>FPS</dt><dd id="stat-fps">--</dd></div>
+        </dl>
+        <div class="top-actions">
+          <button type="button" class="btn" id="btn-graphs" aria-controls="graphs" aria-expanded="false">Graphs</button>
+          <button type="button" class="btn" id="btn-debug" aria-controls="debug" aria-expanded="false" title="Performance panel (D)">Debug</button>
+          <button type="button" class="btn" id="btn-help">How it works</button>
+          <a href="index.html"><button type="button" class="btn" id="btn-back">Back</button></a>
+        </div>
+      </header>
+
+      <div class="backdrop" id="backdrop" hidden></div>
+
+      <!-- ====================================================== LEFT CONTROLS -->
+      <aside class="sidebar glass" id="sidebar" aria-label="Simulation controls">
+        <div class="sidebar-scroll" id="sidebar-body"></div>
+      </aside>
+
+      <!-- =========================================================== 3D CANVAS -->
+      <main class="stage" id="stage">
+        <div id="viewport" tabindex="-1" aria-label="3D simulation view"></div>
+        <div id="labels" aria-hidden="true"></div>
+        <p class="hint" id="hint">Drag to rotate · scroll to zoom · right-drag to pan · click a body to inspect it · double-click to follow it</p>
+        <aside class="debug glass" id="debug" aria-label="Performance debug panel" hidden></aside>
+        <div class="toasts" id="toasts" role="region" aria-label="Notifications"></div>
+
+        <section class="graphs glass" id="graphs" aria-label="Graphs" hidden>
+          <div class="graphs-head">
+            <div class="tabs" id="graph-tabs" role="tablist" aria-label="Graph type"></div>
+            <div class="graph-actions">
+              <button type="button" class="btn" id="graph-pause" aria-pressed="false">Pause</button>
+              <button type="button" class="btn" id="graph-clear">Clear</button>
+              <button type="button" class="btn" id="graph-export-json" title="Download graph data and setup as JSON">JSON</button>
+              <button type="button" class="btn" id="graph-export-csv" title="Download graph data as CSV">CSV</button>
+              <button type="button" class="btn" id="graph-close" aria-label="Close graphs">Close</button>
+            </div>
+          </div>
+          <canvas id="graph-canvas" role="img" aria-label="Graph"></canvas>
+          <p class="graph-summary" id="graph-summary"></p>
+        </section>
+
+        <div class="fatal" id="fatal" role="alert" hidden></div>
+      </main>
+
+      <!-- ============================================================ INSPECTOR -->
+      <aside class="inspector glass" id="inspector" aria-label="Object inspector" hidden>
+        <div class="inspector-head">
+          <div>
+            <p class="eyebrow" id="insp-type">Body</p>
+            <h2 id="insp-name">Object</h2>
+          </div>
+          <button type="button" class="btn btn-icon" id="insp-close" aria-label="Close inspector">✕</button>
+        </div>
+        <div class="inspector-actions" role="group" aria-label="Camera actions">
+          <button type="button" class="btn" id="insp-focus">Focus Object</button>
+          <button type="button" class="btn toggle" id="insp-follow" aria-pressed="false">Follow Object</button>
+          <button type="button" class="btn" id="insp-reset-camera">Reset Camera</button>
+        </div>
+        <dl class="props" id="insp-props"></dl>
+      </aside>
+
+      <!-- =============================================== TIMELINE / STATUS / FPS -->
+      <footer class="statusbar" role="contentinfo">
+        <div class="transport" role="group" aria-label="Transport">
+          <button type="button" class="btn btn-primary" id="tl-run">Pause</button>
+          <button type="button" class="btn" id="tl-step" title="Run one fixed physics step (pauses)">Step</button>
+        </div>
+        <div class="timescale">
+          <label for="tl-scale">Time scale</label>
+          <input type="range" id="tl-scale" min="0" max="8" step="1" value="5" aria-describedby="tl-scale-out" />
+          <output id="tl-scale-out" for="tl-scale">10×</output>
+        </div>
+        <p class="sim-date" id="tl-date" title="Elapsed simulated time. Not a real calendar date.">Year 1, Day 1, 00:00</p>
+        <button type="button" class="btn chip" id="tl-follow" title="Stop following" hidden></button>
+        <button type="button" class="btn about-chip" id="tl-about" title="Cosmic Sandbox is an educational simulation. Click for details.">ⓘ Educational model</button>
+        <p class="fps" id="tl-fps" aria-label="Frames per second">-- FPS</p>
+      </footer>
+    </div>
+
+    <dialog class="help" id="help" aria-labelledby="help-title">
+      <form method="dialog" class="help-close"><button class="btn" aria-label="Close help">Close</button></form>
+      <div id="help-body"></div>
+    </dialog>
+
+    <script src="js/data/catalog.js"></script>
+    <script src="js/i18n/dictionary.js"></script>
+    <script src="js/core/engine.js"></script>
+    <script src="js/features/small-bodies.js"></script>
+    <script src="js/features/risk-filter.js"></script>
+    <script src="js/features/planet-textures.js"></script>
+    <script src="js/features/saturn-rings.js"></script>
+    <script src="js/features/grid-measure.js"></script>
+    <script src="js/features/interaction.js"></script>
+    <script src="js/features/collisions.js"></script>
+    <script src="js/i18n/i18n-runtime.js"></script>
+    <script src="js/features/alerts.js"></script>
+    <script src="js/features/moons.js"></script>
+    <script src="js/features/body-sizes.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

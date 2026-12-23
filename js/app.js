@@ -101,10 +101,12 @@
 
   let genreSel = 'Semua';
   function genre() {
-    const names = ['Semua'].concat(Array.from(new Set(G.map((g) => g.genre))));
+    const uniq = new Map();
+    G.forEach((g) => MG.genres(g).forEach((n) => { if (!uniq.has(n.toLowerCase())) uniq.set(n.toLowerCase(), n); }));
+    const names = ['Semua'].concat(Array.from(uniq.values()));
     const bar = el('div', 'chips');
     const box = el('div');
-    const draw = () => box.replaceChildren(grid(genreSel === 'Semua' ? G : G.filter((g) => g.genre === genreSel)));
+    const draw = () => box.replaceChildren(grid(genreSel === 'Semua' ? G : G.filter((g) => MG.genres(g).some((n) => n.toLowerCase() === genreSel.toLowerCase()))));
     names.forEach((n) => {
       const b = el('button', 'chip', n);
       b.type = 'button';

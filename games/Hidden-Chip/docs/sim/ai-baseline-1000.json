@@ -1,0 +1,237 @@
+[
+ {
+  "label": "4 bot Hard",
+  "mode": "card",
+  "games": 1000,
+  "bad": 0,
+  "rows": {
+   "hard": {
+    "win": 0.25000000000000006,
+    "neutral": 0.25,
+    "chips": 20.76525,
+    "atkShare": 0.26514061998719646,
+    "zeroAtk": 0.35143135560499367,
+    "minDef": 0.028976447443416868,
+    "atkWR": 0.6837319684904285,
+    "defWR": 0.3735417504741107,
+    "predAcc": 0.5904717880565106,
+    "predErr": 2.784653561236346,
+    "elim": 0.256,
+    "elimRound": 7.68359375,
+    "comeback": 0.03127715030408341,
+    "repDef": 0.024390243902439025,
+    "uniqDef": 11288
+   }
+  }
+ },
+ {
+  "label": "4 bot Normal",
+  "mode": "card",
+  "games": 1000,
+  "bad": 0,
+  "rows": {
+   "normal": {
+    "win": 0.25,
+    "neutral": 0.25,
+    "chips": 20.7175,
+    "atkShare": 0.2547161570626358,
+    "zeroAtk": 0.24217167454422686,
+    "minDef": 0.07364112086428089,
+    "atkWR": 0.7036650533474874,
+    "defWR": 0.37675768316908814,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.543,
+    "elimRound": 9.96132596685083,
+    "comeback": 0.002242152466367713,
+    "repDef": 0.056784660766961655,
+    "uniqDef": 10859
+   }
+  }
+ },
+ {
+  "label": "4 bot Easy",
+  "mode": "card",
+  "games": 1000,
+  "bad": 0,
+  "rows": {
+   "easy": {
+    "win": 0.24999999999999997,
+    "neutral": 0.25,
+    "chips": 20.43625,
+    "atkShare": 0.07449449252540614,
+    "zeroAtk": 0.5902698897723455,
+    "minDef": 0,
+    "atkWR": 0.5937665348081332,
+    "defWR": 0.732491931463357,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.0105,
+    "elimRound": 13.904761904761905,
+    "comeback": 0.013961605584642234,
+    "repDef": 0.0038115097338779977,
+    "uniqDef": 12321
+   }
+  }
+ },
+ {
+  "label": "Campuran 4 pemain: Hard, Normal, Normal, Easy",
+  "mode": "card",
+  "games": 1000,
+  "bad": 0,
+  "rows": {
+   "hard": {
+    "win": 0.6835,
+    "neutral": 0.25,
+    "chips": 41.269,
+    "atkShare": 0.28402782171540014,
+    "zeroAtk": 0.21169550173010382,
+    "minDef": 0.029273356401384083,
+    "atkWR": 0.790082057756036,
+    "defWR": 0.4684417414521991,
+    "predAcc": 0.7494459395282571,
+    "predErr": 1.5653662542506546,
+    "elim": 0.133,
+    "elimRound": 9.586466165413533,
+    "comeback": 0.11282051282051282,
+    "repDef": 0.009665427509293681,
+    "uniqDef": 7499
+   },
+   "normal": {
+    "win": 0.111,
+    "neutral": 0.25,
+    "chips": 12.438,
+    "atkShare": 0.2768996653615509,
+    "zeroAtk": 0.21779389801578836,
+    "minDef": 0.0672498399829315,
+    "atkWR": 0.6841775187221013,
+    "defWR": 0.3543447792571829,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.61,
+    "elimRound": 9.61639344262295,
+    "comeback": 0.004301075268817204,
+    "repDef": 0.05141124329367856,
+    "uniqDef": 4576
+   },
+   "easy": {
+    "win": 0.0945,
+    "neutral": 0.25,
+    "chips": 16.394,
+    "atkShare": 0.06596397269557407,
+    "zeroAtk": 0.6251983268426367,
+    "minDef": 0,
+    "atkWR": 0.42817817817817816,
+    "defWR": 0.31460596891761794,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.285,
+    "elimRound": 9.849122807017544,
+    "comeback": 0.0024630541871921183,
+    "repDef": 0.003186693611067931,
+    "uniqDef": 6241
+   }
+  }
+ },
+ {
+  "label": "2 pemain: Hard vs Normal",
+  "mode": "card",
+  "games": 1000,
+  "bad": 0,
+  "rows": {
+   "hard": {
+    "win": 0.862,
+    "neutral": 0.5,
+    "chips": 31.549,
+    "atkShare": 0.2276098172582974,
+    "zeroAtk": 0.3016684347574501,
+    "minDef": 0.009161924968656572,
+    "atkWR": 0.8302624232272473,
+    "defWR": 0.4097811790027502,
+    "predAcc": 0.8105027620446122,
+    "predErr": 0.830129314776634,
+    "elim": 0.084,
+    "elimRound": 11.345238095238095,
+    "comeback": 0.11160714285714286,
+    "repDef": 0.006937773508378695,
+    "uniqDef": 4408
+   },
+   "normal": {
+    "win": 0.138,
+    "neutral": 0.5,
+    "chips": 9.639,
+    "atkShare": 0.2076174812350942,
+    "zeroAtk": 0.23522036840582505,
+    "minDef": 0.02758221622142926,
+    "atkWR": 0.6844433815616405,
+    "defWR": 0.2834310441094361,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.649,
+    "elimRound": 8.505392912172573,
+    "comeback": 0.004878048780487805,
+    "repDef": 0.0340484576795816,
+    "uniqDef": 2448
+   }
+  }
+ },
+ {
+  "label": "3 pemain: Hard, Normal, Easy",
+  "mode": "card",
+  "games": 1000,
+  "bad": 0,
+  "rows": {
+   "hard": {
+    "win": 0.736,
+    "neutral": 0.3333333333333318,
+    "chips": 34.077,
+    "atkShare": 0.24757427398431175,
+    "zeroAtk": 0.2768781708249357,
+    "minDef": 0.019250816596010842,
+    "atkWR": 0.7807835820895522,
+    "defWR": 0.5345513748191028,
+    "predAcc": 0.7264615991324066,
+    "predErr": 1.6171587568693018,
+    "elim": 0.102,
+    "elimRound": 10.333333333333334,
+    "comeback": 0.13690476190476192,
+    "repDef": 0.010680409291209201,
+    "uniqDef": 6739
+   },
+   "normal": {
+    "win": 0.1455,
+    "neutral": 0.3333333333333318,
+    "chips": 11.975,
+    "atkShare": 0.2570117203076504,
+    "zeroAtk": 0.19964303926568078,
+    "minDef": 0.04504504504504504,
+    "atkWR": 0.6916566866267465,
+    "defWR": 0.35986846612317597,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.584,
+    "elimRound": 9.57876712328767,
+    "comeback": 0.008177570093457943,
+    "repDef": 0.03901170351105332,
+    "uniqDef": 2858
+   },
+   "easy": {
+    "win": 0.1185,
+    "neutral": 0.3333333333333318,
+    "chips": 15.819,
+    "atkShare": 0.0684808324428669,
+    "zeroAtk": 0.6206382978723404,
+    "minDef": 0,
+    "atkWR": 0.44006999125109364,
+    "defWR": 0.3195414125082678,
+    "predAcc": null,
+    "predErr": null,
+    "elim": 0.235,
+    "elimRound": 9.72340425531915,
+    "comeback": 0.012165450121654502,
+    "repDef": 0.002366412213740458,
+    "uniqDef": 5976
+   }
+  }
+ }
+]

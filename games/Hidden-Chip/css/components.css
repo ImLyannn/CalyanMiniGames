@@ -1,0 +1,71 @@
+/* Komponen: kartu, pill, papan pemain, rincian pertarungan, tabel */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}
+.card.bad{border-color:var(--bad)}.card.bad b{color:var(--bad)}
+.prose p{margin:0 0 10px}.prose p:last-child{margin:0}
+.pill{align-self:flex-start;background:#122339;color:var(--blue2);border:1px solid #28435f;border-radius:999px;padding:3px 12px;font-size:.85rem}
+
+/* Papan pemain: angka chip berwarna kuningan supaya mudah dicari mata */
+.pc{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:0}
+.pc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc b{color:var(--coin);font-variant-numeric:tabular-nums}.pc.out{opacity:.5}
+.stats .card{display:flex;flex-direction:column;align-items:center;padding:8px 6px;border-radius:12px}
+.stats .card span{font-size:.75rem;line-height:1.2}
+.stats b{font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.stats .card:first-child b{color:var(--coin)}
+
+.fold{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.fold summary{min-height:var(--tap);display:flex;align-items:center;padding:0 14px}
+.fold .board{padding:0 10px 10px}
+
+.step{display:flex;align-items:center;justify-content:center;gap:4px}
+.step .btn.sq{width:40px;min-width:40px;flex:0 0 40px}
+.step input{flex:1 1 0;width:0;min-width:3ch;padding-left:2px;padding-right:2px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;text-overflow:clip}
+
+.errors{margin:0;padding:10px 14px 10px 30px;border:1px solid var(--bad);border-radius:10px;color:var(--bad);background:#2a1620;font-size:.92rem}
+.cl{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.cl:last-child{border:0}
+
+.gcard{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--t1);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.gcard.t2{border-top-color:var(--t2)}.gcard.t3{border-top-color:var(--t3)}.gcard.used{opacity:.5}
+.gcard p{margin:4px 0;flex:1}.gtop,.gfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:.8rem;color:var(--muted);white-space:nowrap}
+.status{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}.status.available{color:var(--good);border-color:var(--good)}.status.used{color:var(--muted)}
+
+/* Rincian perhitungan (di dalam "Lihat rincian") */
+.part{display:grid;grid-template-columns:minmax(90px,1.2fr) 3fr 32px;gap:10px;align-items:center;margin:8px 0 2px}
+.bar{height:10px;background:#0a1320;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px}
+.win .bar i{background:var(--good)}.lose .bar i{background:var(--bad)}.part b{text-align:right;font-variant-numeric:tabular-nums}
+.pr{padding:10px 0;border-bottom:1px solid var(--line)}.pr:last-of-type{border-bottom:0}
+.pr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{font-size:.8rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
+.st.menang{color:var(--good);border-color:var(--good)}.st.kalah{color:var(--bad);border-color:var(--bad)}.st.seri{color:var(--coin);border-color:var(--coin)}
+.calc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{font-size:.8rem;padding:2px 9px;border-radius:99px;background:#0e1a2a;border:1px solid var(--line)}
+.chip.up{color:var(--good)}.chip.down{color:var(--bad)}.chip.eq{font-weight:700}
+.coin{margin:4px 0 0;font-size:.9rem}
+.reason{margin-top:10px;padding:10px 12px;border-left:3px solid var(--blue);background:#0e1a2a;border-radius:0 10px 10px 0}
+.fx{margin:6px 0 0;padding-left:20px}.fx li{margin:4px 0}
+h4{margin:12px 0 0;font-size:.95rem}
+.foot{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+
+.fold.bd summary{justify-content:space-between;gap:10px}
+.bdc{padding:0 14px 10px}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:500;font-size:.85rem}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+details summary{cursor:pointer;color:var(--blue2)}
+
+.seat{margin-bottom:14px}.seat .row{margin-bottom:0;display:grid;grid-template-columns:1fr 1fr}.seat-name{margin:0 0 8px;color:var(--text)}.seat-name .muted{display:block}
+
+/* Tombol ? dan modal info ronde */
+.help-btn{font-weight:800;font-size:1.05rem;color:var(--blue2);border-color:#28435f}
+.modal-bg{position:fixed;inset:0;z-index:80;background:rgba(6,10,16,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{width:100%;max-width:560px;max-height:88dvh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.6);overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.modal-body{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.crown-tag{font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(214,179,94,.16);color:var(--coin);border:1px solid rgba(214,179,94,.45);margin-left:6px;white-space:nowrap}
+
+.warn-card{border-color:var(--bad);margin:10px 0}.warn-card b{color:var(--bad)}.warn-card p{margin:4px 0 0}

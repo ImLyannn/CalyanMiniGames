@@ -1,0 +1,140 @@
+/* Tampilan gameplay: denyut tekanan, chip, papan alokasi, tombol tahan, reveal. */
+
+/* ---- Denyut tekanan di tepi layar (diatur fx.js lewat --heat, --lo, --hi, --beat) ---- */
+#fx{
+  position:fixed;inset:0;z-index:50;pointer-events:none;
+  --heat:#4d7fc4;--lo:.1;--hi:.16;--beat:1.9s;
+  background:radial-gradient(120% 100% at 50% 45%,transparent 52%,var(--heat) 135%);
+  opacity:var(--lo);animation:beat var(--beat) ease-in-out infinite;
+}
+@keyframes beat{0%{opacity:var(--lo)}10%{opacity:var(--hi)}22%{opacity:var(--lo)}32%{opacity:calc(var(--hi) * .8)}48%,100%{opacity:var(--lo)}}
+body.sealing::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;background:radial-gradient(circle at 50% 80%,rgba(255,255,255,.28),transparent 60%);animation:flash .45s ease-out both}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+
+/* ---- Chip: gading = bertahan, merah = serang, kuningan = cadangan ---- */
+.pile{--face:var(--ivory);--rim:var(--ivory-rim);display:inline-flex;flex-direction:column-reverse;align-items:center;min-height:16px}
+.pile.pk-atk{--face:var(--atk);--rim:var(--atk-rim)}
+.pile.pk-rsv{--face:var(--coin);--rim:var(--brass-rim)}
+.disc{
+  display:block;position:relative;width:44px;height:15px;margin:0;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--face) 80%,#fff) 0 38%,var(--face) 40%);
+  box-shadow:0 3px 0 var(--rim),0 5px 5px rgba(0,0,0,.45);
+}
+.disc + .disc{margin-bottom:-9px}
+.disc::after{content:"";position:absolute;inset:2px 7px;border:2px dashed var(--rim);border-radius:50%;opacity:.65}
+.disc.drop{animation:drop .3s cubic-bezier(.3,.7,.4,1)}
+@keyframes drop{0%{transform:translateY(-36px);opacity:0}60%{transform:translateY(2px);opacity:1}100%{transform:none}}
+
+/* ---- Menu dan layar akhir ---- */
+.hero{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(4px,5dvh,56px)}
+.hero.small{margin-top:0}
+.hero-pile{display:flex;align-items:flex-end;gap:8px;min-height:96px;margin-bottom:6px}
+.hero-pile .disc{width:56px;height:19px;animation:drop .5s cubic-bezier(.3,.7,.4,1) both}
+.hero-pile .disc + .disc{margin-bottom:-12px}
+.hero-pile .pile:nth-child(2){--d:.25s}.hero-pile .pile:nth-child(3){--d:.5s}
+.hero-pile .disc:nth-child(1){animation-delay:calc(var(--d,0s) + .05s)}.hero-pile .disc:nth-child(2){animation-delay:calc(var(--d,0s) + .12s)}
+.hero-pile .disc:nth-child(3){animation-delay:calc(var(--d,0s) + .19s)}.hero-pile .disc:nth-child(4){animation-delay:calc(var(--d,0s) + .26s)}
+.hero-pile .disc:nth-child(n+5){animation-delay:calc(var(--d,0s) + .33s)}
+.logo{margin:0;font-size:clamp(2.4rem,11vw,4rem);text-align:center;font-weight:800;letter-spacing:-.03em;color:var(--text)}
+.tagline{max-width:30ch;margin:0}
+.snd{color:var(--muted)}.snd[aria-pressed=false]{opacity:.6}
+
+/* ---- Handoff antar pemain ---- */
+.lockscene{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 4px}
+.lockscene p{margin:0}
+.padlock{position:relative;width:64px;height:68px;margin-bottom:6px}
+.padlock::before{content:"";box-sizing:border-box;position:absolute;left:15px;top:0;width:34px;height:34px;border:6px solid var(--muted);border-bottom:0;border-radius:20px 20px 0 0}
+.padlock i{position:absolute;left:5px;right:5px;bottom:0;height:38px;border-radius:9px;background:linear-gradient(#d9c88f,var(--coin))}
+.padlock i::after{content:"";position:absolute;left:50%;top:11px;width:8px;height:14px;margin-left:-4px;border-radius:4px;background:#2c2410}
+
+/* ---- Tombol yang harus ditahan ---- */
+.hold{position:relative;overflow:hidden;min-height:56px;font-size:1.02rem;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.hold .fill{position:absolute;inset:0;background:rgba(255,255,255,.26);transform-origin:left center;transform:scaleX(0);transition:transform .18s ease-out}
+.hold.holding .fill{transform:scaleX(1);transition:transform var(--ms,1200ms) linear}
+.hold .lbl{position:relative}
+.hold.holding{transform:scale(.985)}
+.hold.done{background:var(--good);border-color:var(--good);color:#06281c}
+.hold.done .lbl{visibility:hidden}
+.hold.done::after{position:absolute;inset:0;display:grid;place-items:center;font-weight:750}
+.hold.done[data-hc=lock]::after{content:"Terkunci"}
+.hold.done[data-hc=ready]::after{content:"Siap"}
+
+/* ---- Fase alokasi: lima "file" seperti kolom papan catur ---- */
+.zone{display:flex;flex-direction:column;gap:10px}
+.zone h3 small{font-weight:400;margin-left:6px}
+.zone.att .card{border-left:3px solid var(--atk)}
+.files{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.file{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sq-hit{width:100%;min-height:var(--tap);padding:0;font-size:1.35rem;line-height:1;border-radius:10px;touch-action:none;-webkit-touch-callout:none;font:inherit;font-size:1.35rem;color:var(--text);background:var(--card2);border:1px solid var(--line);cursor:pointer;-webkit-user-select:none;user-select:none}
+.sq-hit.add{background:#1b3150;border-color:#2f5384}
+.sq-hit:active:not(:disabled){transform:scale(.96)}
+.sq-hit:disabled{opacity:.35;cursor:not-allowed}
+.cell{position:relative;height:96px;display:flex;align-items:flex-end;justify-content:center;padding:6px 0 9px;border-radius:8px;border:1px solid var(--line);overflow:hidden}
+.cell.lt{background:#1b2c42}.cell.dk{background:#122134}
+.fl{position:absolute;top:4px;left:7px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.file input{min-height:38px;padding:0;text-align:center;font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;background:transparent;border-color:transparent}
+.file input:focus{background:#0a1320;border-color:var(--line)}
+.file.bump input,.atk.bump input{animation:pop .26s}
+.file.dip input,.atk.dip input{animation:sink .26s}
+@keyframes pop{40%{transform:scale(1.28);color:var(--coin)}}
+@keyframes sink{40%{transform:scale(.82)}}
+.atk.bump{animation:flashred .35s}
+@keyframes flashred{from{background:rgba(224,96,74,.18)}}
+
+/* ---- Dok: cadangan + kunci ---- */
+.tray{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+.rsv-box{display:flex;align-items:flex-end;gap:10px;min-width:92px}
+.rsv-box .disc{width:34px;height:12px}
+.rsv-box .disc + .disc{margin-bottom:-7px}
+.rsv-box .disc::after{inset:1.5px 5px;border-width:1.5px}
+.rsv-n{display:flex;flex-direction:column;line-height:1.05}
+.rsv-n b{font-size:1.7rem;color:var(--coin);font-variant-numeric:tabular-nums}
+
+/* ---- Reveal hasil pertarungan ---- */
+.rv-bar{display:flex;justify-content:flex-end}.rv-bar.gone{display:none}
+.reveal{position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.bt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.badge{font-size:.8rem;padding:3px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.badge.defense{color:var(--good);border-color:var(--good)}.badge.attack{color:var(--bad);border-color:var(--bad)}.badge.draw{color:var(--coin);border-color:var(--coin)}
+.duel{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:12px 0 8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:10px 6px;text-align:center;border-radius:10px;background:#0e1a2a;border:1px solid var(--line);transition:opacity .3s,filter .3s,border-color .3s,box-shadow .3s}
+.tn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}
+.tr{color:var(--muted)}
+.medal{display:grid;place-items:center;width:64px;height:64px;margin:6px 0;border-radius:50%;
+  background:radial-gradient(circle at 50% 32%,#fbf5e4,var(--ivory) 62%);border:4px solid var(--ivory-rim);outline:2px dashed var(--ivory-rim);outline-offset:-11px}
+.tile.attack .medal{background:radial-gradient(circle at 50% 32%,#f59a86,var(--atk) 62%);border-color:var(--atk-rim);outline-color:#f6c1b5}
+.pw{font-size:1.5rem;font-weight:800;color:#1e1b12;font-variant-numeric:tabular-nums}
+.tile.attack .pw{color:#fff}
+.ts{font-size:.8rem;font-weight:650}.ts.menang{color:var(--good)}.ts.kalah{color:var(--bad)}.ts.seri{color:var(--coin)}
+.td{font-weight:750;font-size:.92rem;min-height:1.4em}
+.ts,.td,.bt-line,.badge{transition:opacity .35s}
+.bt-line{margin:8px 0 6px}
+.fold.more{margin-top:8px;background:transparent}
+.more-in{padding:0 14px 12px}
+
+/* Keadaan reveal (hanya ada saat JavaScript menjalankan animasi) */
+.reveal.rv-wait .ts,.reveal.rv-wait .td,.reveal.rv-wait .bt-line,.reveal.rv-wait .badge,
+.reveal.rv-active .ts,.reveal.rv-active .td,.reveal.rv-active .bt-line,.reveal.rv-active .badge{opacity:0}
+.reveal.rv-wait .tile,.reveal.rv-active .tile:not(.shown){opacity:.5;filter:saturate(.25)}
+.reveal.rv-active{border-color:var(--warm);box-shadow:0 0 0 1px var(--warm),0 0 44px -10px var(--warm)}
+.tile.shown .medal{animation:flip .42s cubic-bezier(.3,.7,.4,1)}
+@keyframes flip{from{transform:rotateY(90deg) scale(.7)}to{transform:none}}
+.reveal:not(.rv-wait):not(.rv-active) .tile.win{border-color:var(--good);box-shadow:0 0 0 1px var(--good),0 0 24px -8px var(--good)}
+.reveal:not(.rv-wait):not(.rv-active) .tile.lose{opacity:.62}
+.reveal.rv-done .td{animation:floatup .6s both}
+@keyframes floatup{from{opacity:0;transform:translateY(10px)}}
+.reveal.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+
+/* ---- Peringkat akhir ---- */
+.rank{display:flex;justify-content:space-between;align-items:center;gap:10px;animation:rise .4s both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.rank b{color:var(--coin);font-variant-numeric:tabular-nums}
+.place{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:10px;border-radius:50%;font-style:normal;font-size:.85rem;background:#0e1a2a;border:1px solid var(--line)}
+.champ{border-color:var(--coin);background:linear-gradient(180deg,#2a2615,var(--card))}
+.champ .place{background:var(--coin);color:#201a08;border-color:var(--coin)}
+
+@media(max-width:380px){
+  .disc{width:38px}
+  .files{gap:4px}
+}

@@ -21,9 +21,9 @@ window.MG = window.MG || {};
 
 MG.GAMES = [
   /* --- TOP GAMES (5 game, bisa digeser ke kanan) --- */
-  { id:'Lemon',  name:'Lemon Tycoon',      genre:['Tycoon', 'Strategy'],   categories:['top','new'],           image:'assets/lemon.png', href:'games/Lemon.html' },
+  { id:'Lemon',  name:'Lemon Tycoon',      genre:['Tycoon', 'Strategy'],   categories:['top','new'],           image:'assets/lemon.png', href:'games/Lemon/Lemon.html' },
   { id:'SolarSystem',  name:'Cosmic Sandbox',      genre:['Simulation', 'Sandbox'],     categories:['top'],  image:'assets/solar.png', href:'games/cosmic-sandbox/index.html' },
-  { id:'neon-match',   name:'Neon Match',       genre:'Puzzle',     categories:['top'],           image:'', href:'' },
+  { id:'HiddenChip',   name:'Hidden Chip',       genre:['Psychological', 'Strategy'],     categories:['top'],           image:'assets/chip.png', href:'games/Hidden-Chip/index.html' },
   { id:'tangkap-cepat',name:'Tangkap Cepat',    genre:'Refleks',    categories:['top','new'],     image:'', href:'' },
   { id:'urutan-neon',  name:'Urutan Neon',      genre:'Memori',     categories:['top'],           image:'', href:'' },
 

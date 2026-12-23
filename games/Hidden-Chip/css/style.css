@@ -1,0 +1,67 @@
+/* Dasar: variabel, tipografi, tombol, form (mobile-first). Tema: meja strategi semi modern. */
+:root{
+  /* meja & permukaan */
+  --bg:#0b1119;--card:#131f2f;--card2:#182638;--line:#26374d;--text:#ece8dc;--muted:#8d9db3;
+  /* aksen netral (baja) dan status */
+  --blue:#4f86d6;--blue2:#8db4ea;--good:#5fd0a1;--bad:#f0705f;
+  /* chip: gading = bertahan, merah = serang, kuningan = cadangan */
+  --ivory:#efe7d2;--ivory-rim:#9a9072;--atk:#e0604a;--atk-rim:#8d2f22;--coin:#d6b35e;--brass-rim:#7e6322;
+  /* tekanan: dingin -> hangat -> panas (dipakai fx.js) */
+  --cool:#4d7fc4;--warm:#e3a23a;--hot:#e2523f;
+  --t1:#8db4ea;--t2:#b39ae8;--t3:#d6b35e;
+  --tap:46px;                       /* ukuran minimum area sentuh */
+  --gutter:clamp(12px,4vw,24px);    /* jarak tepi layar */
+  --sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);
+  --sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);
+  --font:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;color:var(--text);
+  background:radial-gradient(1100px 560px at 50% -12%,#17283f,var(--bg)) no-repeat,var(--bg);
+  font:clamp(15px,.9rem + .25vw,17px)/1.5 var(--font);font-feature-settings:"tnum";
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+  overflow-wrap:anywhere;
+}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+h2{font-size:clamp(1.3rem,1.1rem + 1vw,1.7rem);font-weight:750}
+h3{font-size:1.05rem;margin-top:6px;font-weight:650}
+.center{text-align:center}.muted{color:var(--muted)}.small{font-size:.85rem}
+
+.btn{
+  font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:12px;
+  min-height:var(--tap);padding:10px 16px;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .08s;
+  -webkit-user-select:none;user-select:none;
+}
+.btn:active:not(:disabled){transform:scale(.97);background:#1d2e45}
+@media(hover:hover){.btn:hover:not(:disabled){background:#1d2e45;border-color:var(--blue)}.btn.primary:hover:not(:disabled){background:#3f74c4}}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.sq-hit:focus-visible{outline:2px solid var(--blue2);outline-offset:2px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:650}
+.btn.primary:active:not(:disabled){background:#3f74c4}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent}
+.btn.sq{width:var(--tap);min-width:var(--tap);padding:0;display:inline-grid;place-items:center;font-size:1.3rem;line-height:1;touch-action:manipulation}
+.btn.sq[data-hold]{touch-action:none;-webkit-touch-callout:none}
+.btn.seg.on{background:var(--blue);border-color:var(--blue)}
+.small-btn{min-height:40px;padding:6px 14px;font-size:.9rem}
+
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;color:var(--muted);font-size:.9rem}
+input,select{
+  font:inherit;font-size:max(16px,1em);       /* >=16px: iOS tidak zoom saat fokus */
+  color:var(--text);background:#0a1320;border:1px solid var(--line);border-radius:10px;
+  min-height:var(--tap);padding:9px 12px;min-width:0;width:100%;
+}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;text-overflow:ellipsis}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.up{color:var(--good)}.down{color:var(--bad)}.bad-t{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Link bergaya tombol (Exit) */
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}

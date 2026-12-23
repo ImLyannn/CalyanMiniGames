@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lemon Lapak</title>
+<meta name="claude:search" content="Lemon Lapak adalah minigame jualan es lemon. Pemain belanja bahan di sore hari, mengatur takaran, mengelola alat tiap cabang, merekrut karyawan, menghadapi event dan pelanggan beragam.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Schibsted+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-phase="buy">
+<header class="top">
+  <div class="brand">
+    <a class="btn close" id="closeGame" href="../../index.html" aria-label="Tutup game">✕</a>
+    <h1>Lemon Lapak</h1>
+  </div>
+  <div class="chips" aria-live="polite">
+    <span class="chip" id="hDay"></span>
+    <span class="chip" id="hCash"></span>
+    <span class="chip">Reputasi <span class="rep"><i id="hRep"></i></span></span>
+    <button class="btn sm" id="sndBtn" type="button" aria-pressed="true">🔊 Suara</button>
+    <button class="btn sm ghost" id="resetBtn" type="button" title="Mulai ulang permainan">🔄 Reset</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stack">
+    <section id="buy" class="stack">
+      <div class="card">
+        <div class="hd">
+          <h2 id="storeTitle">Manajemen · Pusat</h2>
+          <span class="hint" id="storeStaffSummary" style="font-size:13px;font-weight:700"></span>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="subtabs" id="subtabs">
+          <button class="btn sm on" data-tab="pasar">🛒 Pasar</button>
+          <button class="btn sm" data-tab="shop">🔧 Toko alat</button>
+          <button class="btn sm" data-tab="staff">👥 Karyawan</button>
+        </div>
+      </div>
+
+      <div class="card" id="pasarCard">
+        <div class="hd"><h2>Pasar sore</h2></div>
+        <p class="hint">Beli bahan untuk besok, atur resep, lalu buka lapak. Es mencair semalam kecuali toko punya kulkas mini.</p>
+        <div id="restockNote"></div>
+        <div id="rows"></div>
+      </div>
+
+      <div class="card" id="shop" hidden></div>
+      <div class="card" id="staff" hidden></div>
+    </section>
+
+    <section id="sell" class="card" hidden>
+      <div class="awn"><span>Es Lemon Segar · Pusat</span></div>
+      <div class="clock"><b id="clk">09:00</b><div class="bar"><i id="prog"></i></div><span><b id="sold">0</b> gelas · <b id="inc">Rp 0</b></span></div>
+      <div id="sellStaffBadges" class="pillRow" style="margin-bottom:8px"></div>
+      <div class="restockBox" id="restockBanner" hidden>
+        <b id="restockMsg">📦 Stok habis! Menunggu Restocker mengambil stok baru...</b>
+        <div class="bar"><i id="restockProg" style="background:var(--leaf)"></i></div>
+      </div>
+      <div class="queue" id="queue" aria-live="polite"></div>
+      <div class="stock" id="stockLine"></div>
+      <button class="btn" id="skip" hidden>Bahan habis? Lewati hari ⏩</button>
+    </section>
+
+    <section id="recap" class="card" hidden></section>
+  </div>
+
+  <div class="stack">
+    <div class="card fc" id="fc"></div>
+
+    <aside class="card" id="side">
+    <h2>Resep per gelas</h2>
+    <p class="hint">Geser takarannya. Penanda hijau menunjukkan rasa yang pas.</p>
+    <div id="DrinkMaker"></div>
+    <div id="sliders"></div>
+    <div class="gl"><span>Manis</span><div class="g" id="gS"><b></b><i></i></div><span id="tS"></span></div>
+    <div class="gl"><span>Asem</span><div class="g" id="gA"><b></b><i></i></div><span id="tA"></span></div>
+    <div class="gl"><span>Dingin</span><div class="g" id="gC"><b></b><i></i></div><span id="tC"></span></div>
+    <div class="gl"><span>Porsi</span><div class="g" id="gP"><b></b><i></i></div><span id="tP"></span></div>
+    <p class="verdict" id="verdict"></p>
+    <div class="price"><span>Harga per gelas</span>
+      <button class="btn sm" id="pm" aria-label="Turunkan harga">−</button>
+      <span class="num" id="pv"></span>
+      <button class="btn sm" id="pp" aria-label="Naikkan harga">+</button>
+    </div>
+    <button class="btn go" id="go"></button>
+  </aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

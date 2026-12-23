@@ -1,0 +1,33 @@
+/* Tata letak halaman (mobile-first, dilebarkan lewat responsive.css) */
+.screen{
+  position:relative;width:100%;max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:14px;
+  padding:calc(18px + var(--sat)) calc(var(--gutter) + var(--sar)) calc(40px + var(--sab)) calc(var(--gutter) + var(--sal));
+}
+.stack{display:flex;flex-direction:column;gap:12px;max-width:340px;width:100%;margin:12px auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row .btn{flex:1 1 90px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.top.end{justify-content:flex-end}
+.top-acts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.who{font-weight:700;font-size:1.2rem;margin-right:auto;margin-left:6px}
+.top .who + .top-acts{margin-left:0}
+
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gcards{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+
+/* Panel chip: menempel di atas saat menggulir fase alokasi */
+.hud{position:sticky;top:0;z-index:5;margin:0 calc(var(--gutter) * -1);padding:8px var(--gutter);
+  background:rgba(11,17,25,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+
+/* Baris serangan: 2x2 di HP */
+.atk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t l" "a x";gap:8px;align-items:end;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.atk label,.atk .f-a{display:flex;flex-direction:column;gap:3px;font-size:.78rem;color:var(--muted);min-width:0}
+.atk .f-t{grid-area:t}.atk .f-l{grid-area:l}.atk .f-a{grid-area:a}.atk .f-x{grid-area:x;width:100%}
+
+/* Dok bawah: cadangan + tombol kunci menempel di bawah layar */
+.dock{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:8px;
+  margin:0 calc(var(--gutter) * -1) calc((40px + var(--sab)) * -1);
+  padding:10px var(--gutter) calc(12px + var(--sab));
+  background:linear-gradient(to top,var(--bg) 80%,rgba(11,17,25,0));}
+.dock p{margin:0}
+.dock .errors{max-height:22vh;overflow:auto}

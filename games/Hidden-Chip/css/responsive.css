@@ -1,0 +1,64 @@
+/* Penyesuaian per ukuran layar. Dasarnya mobile-first; blok ini melebarkan ke atas. */
+
+/* Layar sangat sempit (<=380px) */
+@media(max-width:380px){
+  .stats{gap:6px}.stats .card{padding:8px 4px}.stats b{font-size:1.3rem}
+  .part{grid-template-columns:minmax(70px,1fr) 2fr 28px}
+}
+
+/* Tablet potret (>=700px) */
+@media(min-width:700px){
+  .screen{max-width:860px}
+  .board{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hud{margin:0;border:1px solid var(--line);border-radius:14px;top:calc(8px + var(--sat))}
+  .dock{margin:0;border-radius:14px;padding:12px;background:rgba(11,17,25,.92);border:1px solid var(--line);bottom:calc(8px + var(--sab))}
+  .stats b{font-size:1.7rem}
+}
+
+/* Laptop / desktop (>=1100px) */
+@media(min-width:1100px){
+  .screen{max-width:1040px}
+  .gcards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+
+/* Tabel ringkasan jadi kartu per pemain di HP */
+@media(max-width:560px){
+  table.sum,table.sum tbody,table.sum tr,table.sum td{display:block;width:100%}
+  table.sum thead{position:absolute;left:-9999px}
+  table.sum tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.sum tr:last-child{border-bottom:0}
+  table.sum td{border:0;padding:3px 0;text-align:right;white-space:normal;display:flex;justify-content:space-between;gap:8px}
+  table.sum td::before{content:attr(data-l);color:var(--muted);font-size:.85rem;text-align:left}
+  table.sum td.nm{grid-column:1/-1;font-weight:700;font-size:1.05rem;text-align:left;justify-content:flex-start;gap:8px}
+  table.sum td.nm::before{content:none}
+  .scroll{overflow:visible}
+}
+
+/* HP lanskap / layar pendek: hemat ruang vertikal */
+@media(max-height:500px) and (orientation:landscape){
+  .logo{margin-top:8px;font-size:2.2rem}
+  .screen{max-width:900px;gap:10px;padding-top:calc(10px + var(--sat))}
+  .hud{padding:4px var(--gutter)}.stats .card{padding:4px 6px}.stats b{font-size:1.2rem}
+  .dock{position:static;background:none;margin:0;padding:0}
+  .gcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell{height:72px}.hero-pile{min-height:64px}
+  .stack{flex-direction:row;max-width:640px}.stack .btn{flex:1}
+}
+
+/* Kursor presisi (mouse): kartu boleh sedikit lebih rapat */
+@media(pointer:fine){:root{--tap:42px}}
+
+/* Baris serangan mengikuti lebar kartunya (bukan lebar layar): satu baris jika cukup lega */
+.card:has(.atk){container-type:inline-size}
+@container (min-width:460px){
+  .atk{grid-template-columns:minmax(0,1.3fr) minmax(0,1.1fr) 150px var(--tap);grid-template-areas:"t l a x"}
+}
+
+/* Papan alokasi: di layar lebar petak lebih besar */
+@media(min-width:700px){.cell{height:120px}.disc{width:52px;height:17px}.files{gap:10px}.file input{font-size:1.4rem}}
+
+.kbd-hint{display:none;margin:6px 0 0}
+@media (hover:hover) and (pointer:fine){.kbd-hint{display:block}}
+kbd{font:inherit;font-size:.85em;padding:1px 6px;border:1px solid var(--line,#2a3647);border-radius:5px;background:rgba(255,255,255,.06)}
